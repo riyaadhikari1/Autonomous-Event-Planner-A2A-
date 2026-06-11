@@ -1,0 +1,31 @@
+[project]
+name = "event-planner"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk>=1.1.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-sqlite",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv",
+    "pyyaml",
+    "sse-starlette",
+    "starlette",
+    "uvicorn>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"

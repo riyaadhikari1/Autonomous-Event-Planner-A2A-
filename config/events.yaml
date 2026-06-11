@@ -1,0 +1,5 @@
+terminal_states:
+  - completed
+  - failed
+  - canceled
+  - needs_clarification

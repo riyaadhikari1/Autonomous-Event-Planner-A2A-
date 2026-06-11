@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Planner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 28px;
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input {
+      width: 100%;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #555; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+    #log-card { display: none; }
+
+    #log {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #aaa;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-entry {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #111;
+      border-left: 3px solid #333;
+    }
+
+    .log-entry.working   { border-color: #f59e0b; }
+    .log-entry.completed { border-color: #10b981; }
+    .log-entry.error     { border-color: #ef4444; color: #f87171; }
+    .log-entry.info      { border-color: #3b82f6; }
+
+    #plan-card { display: none; }
+    #plan-card h2 { font-size: 1.1rem; margin-bottom: 16px; color: #fff; }
+
+    .plan-section {
+      margin-bottom: 16px;
+      padding: 14px;
+      background: #111;
+      border-radius: 8px;
+      border: 1px solid #222;
+    }
+
+    .plan-section h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .kv { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.88rem; }
+    .kv span:first-child { color: #888; }
+    .kv span:last-child  { color: #e0e0e0; font-weight: 500; }
+
+    .activity {
+      display: flex;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .activity:last-child { border-bottom: none; }
+    .activity-time { color: #666; min-width: 48px; }
+    .activity-name { color: #e0e0e0; }
+
+    #clarify-card { display: none; }
+    #clarify-card h2 { font-size: 1rem; margin-bottom: 12px; color: #f59e0b; }
+    #clarify-question { color: #aaa; font-size: 0.9rem; margin-bottom: 14px; }
+
+    #error-msg {
+      display: none;
+      color: #f87171;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Event Planner</h1>
+  <p class="subtitle">Autonomous multi-agent event planning</p>
+
+  <div class="card">
+    <label>What are you planning?</label>
+    <input id="request" type="text" placeholder="e.g. Corporate teambuilding for 40 employees" value="Plan a corporate teambuilding event for 40 employees">
+
+    <div class="row">
+      <div>
+        <label>Attendees</label>
+        <input id="attendees" type="number" value="40" min="1" max="10000">
+      </div>
+      <div>
+        <label>Budget (NPR)</label>
+        <input id="budget" type="number" value="80000" min="1">
+      </div>
+    </div>
+
+    <button id="plan-btn" onclick="startPlanning()">Plan Event</button>
+    <div id="error-msg"></div>
+  </div>
+
+  <div class="card" id="log-card">
+    <div id="log"></div>
+  </div>
+
+  <div class="card" id="clarify-card">
+    <h2>Clarification Needed</h2>
+    <div id="clarify-question"></div>
+    <input id="clarify-answer" type="text" placeholder="Your answer...">
+    <button onclick="submitClarification()">Submit Answer</button>
+  </div>
+
+  <div class="card" id="plan-card">
+    <h2>Event Plan</h2>
+    <div id="plan-content"></div>
+  </div>
+
+  <script>
+    let currentThreadId = null;
+    let pendingClarifications = [];
+
+    function uid() {
+      return 'thread-' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function addLog(text, type = 'info') {
+      const log = document.getElementById('log');
+      const el = document.createElement('div');
+      el.className = `log-entry ${type}`;
+      el.textContent = text;
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('error-msg').style.display = 'none';
+    }
+
+    function setLoading(loading) {
+      const btn = document.getElementById('plan-btn');
+      btn.disabled = loading;
+      btn.textContent = loading ? 'Planning...' : 'Plan Event';
+    }
+
+    function nodeLabel(name) {
+      const map = {
+        coordinator_node:            'Coordinator evaluating state',
+        venue_node:                  'Venue agent searching',
+        food_node:                   'Food agent selecting caterer',
+        budget_node:                 'Budget agent validating totals',
+        schedule_node:               'Schedule agent building timeline',
+        finalize:                    'Finalizing plan',
+        escalate:                    'Escalating — manual intervention needed',
+        awaiting_clarification:      'Waiting for clarification',
+      };
+      return map[name] || name;
+    }
+
+    function nodeType(name) {
+      if (name === 'finalize') return 'completed';
+      if (name === 'escalate') return 'error';
+      if (name === 'awaiting_clarification') return 'working';
+      if (name.endsWith('_node')) return 'working';
+      return 'info';
+    }
+
+    async function startPlanning() {
+      hideError();
+
+      const userRequest = document.getElementById('request').value.trim();
+      const attendees = parseInt(document.getElementById('attendees').value);
+      const budget = parseInt(document.getElementById('budget').value);
+
+      if (!userRequest) { showError('Please describe your event.'); return; }
+      if (!attendees || attendees < 1) { showError('Attendees must be at least 1.'); return; }
+      if (!budget || budget < 1) { showError('Budget must be at least 1.'); return; }
+
+      currentThreadId = uid();
+      pendingClarifications = [];
+
+      document.getElementById('log').innerHTML = '';
+      document.getElementById('plan-content').innerHTML = '';
+      document.getElementById('log-card').style.display = 'block';
+      document.getElementById('plan-card').style.display = 'none';
+      document.getElementById('clarify-card').style.display = 'none';
+
+      setLoading(true);
+      addLog('Starting event planning...', 'info');
+
+      const params = new URLSearchParams({
+        user_request: userRequest,
+        attendees,
+        budget,
+        thread_id: currentThreadId,
+      });
+
+      const es = new EventSource(`/chat/stream?${params}`);
+
+      es.onmessage = (event) => {
+        const payload = JSON.parse(event.data);
+        const node = payload.node;
+        const data = payload.data;
+
+        if (node === '__end__') {
+          es.close();
+          setLoading(false);
+          checkResult();
+          return;
+        }
+
+        addLog(nodeLabel(node), nodeType(node));
+
+        if (node === 'awaiting_clarification' && data.messages) {
+          const msg = data.messages[data.messages.length - 1];
+          if (msg && msg.pending && msg.pending.length > 0) {
+            pendingClarifications = msg.pending;
+            showClarification(msg.pending[0]);
+          }
+        }
+      };
+
+      es.onerror = () => {
+        es.close();
+        setLoading(false);
+        addLog('Connection error — check server logs', 'error');
+      };
+    }
+
+    async function checkResult() {
+      try {
+        const resp = await fetch(`/chat/status/${currentThreadId}`);
+        const data = await resp.json();
+
+        if (data.clarification_requests && data.clarification_requests.length > 0) {
+          pendingClarifications = data.clarification_requests;
+          showClarification(data.clarification_requests[0]);
+          return;
+        }
+
+        if (data.final_plan) {
+          renderPlan(data.final_plan);
+        } else {
+          addLog('No final plan produced — check messages above', 'error');
+        }
+      } catch (e) {
+        addLog('Failed to fetch result: ' + e.message, 'error');
+      }
+    }
+
+    function showClarification(req) {
+      document.getElementById('clarify-question').textContent = req.question;
+      document.getElementById('clarify-answer').value = '';
+      document.getElementById('clarify-card').style.display = 'block';
+      document.getElementById('clarify-card').dataset.id = req.id;
+    }
+
+    async function submitClarification() {
+      const answer = document.getElementById('clarify-answer').value.trim();
+      const clarificationId = document.getElementById('clarify-card').dataset.id;
+
+      if (!answer) return;
+
+      document.getElementById('clarify-card').style.display = 'none';
+      setLoading(true);
+      addLog('Submitting clarification and resuming...', 'info');
+
+      try {
+        const resp = await fetch('/chat/clarify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            thread_id: currentThreadId,
+            clarification_id: clarificationId,
+            answer,
+          }),
+        });
+
+        const data = await resp.json();
+        setLoading(false);
+
+        if (data.clarification_requests && data.clarification_requests.length > 0) {
+          pendingClarifications = data.clarification_requests;
+          showClarification(data.clarification_requests[0]);
+          return;
+        }
+
+        if (data.final_plan) {
+          renderPlan(data.final_plan);
+        } else {
+          addLog('Clarification submitted — waiting for agents', 'info');
+        }
+      } catch (e) {
+        setLoading(false);
+        addLog('Clarification failed: ' + e.message, 'error');
+      }
+    }
+
+    function fmt(n) {
+      return typeof n === 'number' ? 'NPR ' + n.toLocaleString() : n ?? '—';
+    }
+
+    function kv(label, value) {
+      return `<div class="kv"><span>${label}</span><span>${value}</span></div>`;
+    }
+
+    function renderPlan(plan) {
+      document.getElementById('plan-card').style.display = 'block';
+      addLog('Plan complete', 'completed');
+
+      const v = plan.venue || {};
+      const f = plan.food || {};
+      const s = plan.schedule || {};
+      const b = plan.budget_summary || {};
+      const activities = s.activities || [];
+
+      let html = '';
+
+      html += `<div class="plan-section">
+        <h3>Venue</h3>
+        ${kv('Name', v.name)}
+        ${kv('Address', v.address)}
+        ${kv('Capacity', v.capacity + ' people')}
+        ${kv('Cost', fmt(v.price))}
+        ${kv('Amenities', (v.amenities || []).join(', '))}
+      </div>`;
+
+      html += `<div class="plan-section">
+        <h3>Catering</h3>
+        ${kv('Vendor', f.vendor)}
+        ${kv('Menu Type', f.menu_type)}
+        ${kv('Per Head', fmt(f.price_per_head))}
+        ${kv('Total Cost', fmt(f.total_cost))}
+        ${kv('Rating', f.rating ? f.rating + ' / 5.0' : '—')}
+        ${kv('Dietary Options', (f.dietary_options || []).join(', '))}
+      </div>`;
+
+      html += `<div class="plan-section">
+        <h3>Budget Summary</h3>
+        ${kv('Total Budget', fmt(plan.total_budget))}
+        ${kv('Status', b.status || '—')}
+        ${kv('Remaining', fmt(b.remaining))}
+      </div>`;
+
+      if (activities.length > 0) {
+        html += `<div class="plan-section"><h3>Schedule</h3>`;
+        for (const a of activities) {
+          html += `<div class="activity">
+            <span class="activity-time">${a.time}</span>
+            <span class="activity-name">${a.activity}</span>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      document.getElementById('plan-content').innerHTML = html;
+      document.getElementById('plan-card').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

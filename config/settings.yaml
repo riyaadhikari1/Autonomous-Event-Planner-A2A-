@@ -1,0 +1,3 @@
+langgraph:
+  db_path: event_planner.db
+  max_attempts: 3

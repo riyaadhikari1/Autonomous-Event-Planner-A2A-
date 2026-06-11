@@ -1,0 +1,56 @@
+[
+  {
+    "id": "v001",
+    "name": "City View Event Space",
+    "address": "Thamel, Kathmandu",
+    "capacity": 80,
+    "price": 20000,
+    "amenities": ["projector", "wifi", "sound system"],
+    "event_types": ["social", "birthday", "corporate", "teambuilding"]
+  },
+  {
+    "id": "v002",
+    "name": "Patan Business Hub",
+    "address": "Patan Dhoka, Lalitpur",
+    "capacity": 120,
+    "price": 28000,
+    "amenities": ["projector", "whiteboards", "wifi", "breakout rooms"],
+    "event_types": ["corporate", "conference", "teambuilding"]
+  },
+  {
+    "id": "v003",
+    "name": "Summit Banquet Hall",
+    "address": "New Baneshwor, Kathmandu",
+    "capacity": 150,
+    "price": 35000,
+    "amenities": ["projector", "sound system", "wifi", "catering kitchen"],
+    "event_types": ["corporate", "teambuilding", "birthday", "social"]
+  },
+  {
+    "id": "v004",
+    "name": "Himalayan Conference Centre",
+    "address": "Lazimpat, Kathmandu",
+    "capacity": 200,
+    "price": 45000,
+    "amenities": ["projector", "whiteboards", "wifi", "breakout rooms", "parking"],
+    "event_types": ["corporate", "conference", "teambuilding"]
+  },
+  {
+    "id": "v005",
+    "name": "Everest Garden Resort",
+    "address": "Godavari, Lalitpur",
+    "capacity": 300,
+    "price": 60000,
+    "amenities": ["outdoor space", "projector", "sound system", "parking", "wifi"],
+    "event_types": ["corporate", "teambuilding", "wedding", "social"]
+  },
+  {
+    "id": "v006",
+    "name": "Grand Ballroom Kathmandu",
+    "address": "Durbar Marg, Kathmandu",
+    "capacity": 500,
+    "price": 75000,
+    "amenities": ["projector", "sound system", "parking", "catering kitchen", "wifi"],
+    "event_types": ["corporate", "conference", "wedding", "teambuilding"]
+  }
+]

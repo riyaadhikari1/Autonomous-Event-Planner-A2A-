@@ -1,0 +1,15 @@
+agents:
+  coordinator:
+    url: http://localhost:8000
+
+  venue:
+    url: http://localhost:8001
+
+  food:
+    url: http://localhost:8002
+
+  budget:
+    url: http://localhost:8003
+
+  schedule:
+    url: http://localhost:8004

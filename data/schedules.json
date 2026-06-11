@@ -1,0 +1,34 @@
+{
+  "teambuilding": [
+    {"time": "08:00", "duration_minutes": 30,  "activity": "Registration and Welcome Coffee",  "notes": "Name tags and welcome kit"},
+    {"time": "08:30", "duration_minutes": 30,  "activity": "Opening Address",                  "notes": "Team lead sets the tone"},
+    {"time": "09:00", "duration_minutes": 90,  "activity": "Icebreaker Games",                 "notes": "Groups of 8-10"},
+    {"time": "10:30", "duration_minutes": 30,  "activity": "Coffee Break",                     "notes": null},
+    {"time": "11:00", "duration_minutes": 90,  "activity": "Team Challenge Activity",          "notes": "Problem-solving exercise"},
+    {"time": "12:30", "duration_minutes": 60,  "activity": "Lunch",                            "notes": "Buffet style"},
+    {"time": "13:30", "duration_minutes": 90,  "activity": "Outdoor Workshop",                 "notes": "Weather permitting"},
+    {"time": "15:00", "duration_minutes": 30,  "activity": "Tea Break",                        "notes": null},
+    {"time": "15:30", "duration_minutes": 60,  "activity": "Group Reflection",                 "notes": "Facilitated discussion"},
+    {"time": "16:30", "duration_minutes": 60,  "activity": "Awards and Recognition",           "notes": null},
+    {"time": "17:30", "duration_minutes": 30,  "activity": "Closing Remarks",                  "notes": null}
+  ],
+  "conference": [
+    {"time": "08:00", "duration_minutes": 60,  "activity": "Registration and Welcome",         "notes": "Badge collection"},
+    {"time": "09:00", "duration_minutes": 60,  "activity": "Keynote Address",                  "notes": "Main hall"},
+    {"time": "10:00", "duration_minutes": 30,  "activity": "Coffee Break",                     "notes": null},
+    {"time": "10:30", "duration_minutes": 90,  "activity": "Panel Discussion",                 "notes": "Q&A included"},
+    {"time": "12:00", "duration_minutes": 60,  "activity": "Networking Lunch",                 "notes": null},
+    {"time": "13:00", "duration_minutes": 120, "activity": "Breakout Sessions",                "notes": "Three parallel tracks"},
+    {"time": "15:00", "duration_minutes": 30,  "activity": "Tea Break",                        "notes": null},
+    {"time": "15:30", "duration_minutes": 90,  "activity": "Workshop",                         "notes": null},
+    {"time": "17:00", "duration_minutes": 30,  "activity": "Closing and Next Steps",           "notes": null}
+  ],
+  "social": [
+    {"time": "11:00", "duration_minutes": 60,  "activity": "Welcome and Mingling",             "notes": "Drinks served"},
+    {"time": "12:00", "duration_minutes": 90,  "activity": "Lunch",                            "notes": "Seated dining"},
+    {"time": "13:30", "duration_minutes": 60,  "activity": "Entertainment",                    "notes": "Live music or games"},
+    {"time": "14:30", "duration_minutes": 30,  "activity": "Break",                            "notes": null},
+    {"time": "15:00", "duration_minutes": 90,  "activity": "Group Activity",                   "notes": null},
+    {"time": "16:30", "duration_minutes": 60,  "activity": "Dinner and Closing",               "notes": null}
+  ]
+}

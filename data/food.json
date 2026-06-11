@@ -1,0 +1,62 @@
+[
+  {
+    "id": "f001",
+    "vendor": "Quick Bites Nepal",
+    "menu_type": "food stations",
+    "price_per_head": 450,
+    "rating": 4.0,
+    "dietary_options": ["vegetarian"],
+    "min_attendees": 10,
+    "max_attendees": 150
+  },
+  {
+    "id": "f002",
+    "vendor": "Street Bites Collective",
+    "menu_type": "food stations",
+    "price_per_head": 600,
+    "rating": 4.3,
+    "dietary_options": ["vegetarian", "vegan"],
+    "min_attendees": 20,
+    "max_attendees": 200
+  },
+  {
+    "id": "f003",
+    "vendor": "Himalayan Catering Co.",
+    "menu_type": "buffet",
+    "price_per_head": 800,
+    "rating": 4.7,
+    "dietary_options": ["vegetarian", "vegan", "gluten-free", "halal"],
+    "min_attendees": 20,
+    "max_attendees": 500
+  },
+  {
+    "id": "f004",
+    "vendor": "Everest Kitchen",
+    "menu_type": "buffet",
+    "price_per_head": 950,
+    "rating": 4.5,
+    "dietary_options": ["vegetarian", "halal", "gluten-free"],
+    "min_attendees": 25,
+    "max_attendees": 400
+  },
+  {
+    "id": "f005",
+    "vendor": "Royal Feast Caterers",
+    "menu_type": "plated",
+    "price_per_head": 1200,
+    "rating": 4.9,
+    "dietary_options": ["vegetarian", "vegan", "halal", "jain"],
+    "min_attendees": 30,
+    "max_attendees": 300
+  },
+  {
+    "id": "f006",
+    "vendor": "Valley Gourmet",
+    "menu_type": "plated",
+    "price_per_head": 1500,
+    "rating": 5.0,
+    "dietary_options": ["vegetarian", "vegan", "gluten-free", "halal", "jain"],
+    "min_attendees": 50,
+    "max_attendees": 250
+  }
+]
